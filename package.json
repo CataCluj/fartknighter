@@ -29,7 +29,7 @@
     "devvit": "^0.13.7",
     "esbuild": "0.28.1",
     "tailwindcss": "^4.3.2",
-    "typescript": "6.0.3"
+    "typescript": "7.0.2"
   },
   "engines": {
     "node": ">=22.6"
