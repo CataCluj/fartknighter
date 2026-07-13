@@ -1,0 +1,43 @@
+{
+  "private": true,
+  "name": "fartknighter",
+  "version": "0.0.0",
+  "license": "BSD-3-Clause",
+  "type": "module",
+  "scripts": {
+    "build": "npm run build:css && npm run build:client -- --metafile=dist/client.meta.json --minify && npm run build:server -- --metafile=dist/server.meta.json --minify",
+    "build:client": "esbuild --bundle --log-level=warning --sourcemap=linked --target=es2023 --format=esm --outdir=public --platform=browser --jsx=automatic src/client/splash.ts src/client/game.tsx",
+    "build:server": "esbuild --bundle --log-level=warning --sourcemap=linked --target=es2023 --format=cjs --outdir=dist/server --platform=node src/server/index.ts",
+    "build:css": "tailwindcss -i src/client/index.css -o public/index.css --minify",
+    "clean": "rm -rf dist/ public/*.js*",
+    "format": "npm run lint -- --fix",
+    "lint": "biome check --error-on-warnings",
+    "playtest": "devvit playtest",
+    "test": "npm run test:types && npm run lint && npm run test:unit && npm run build",
+    "test:types": "tsc --build",
+    "test:unit": "node --experimental-strip-types --no-warnings=ExperimentalWarning --test src/**/*.test.ts",
+    "publish": "npm run clean && npm run build && devvit publish",
+    "watch": "sh -c 'trap \"kill 0\" exit; npm run build:client -- --watch=forever& npm run build:server -- --watch=forever& wait' --"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.5.2",
+    "@devvit/web": "0.13.7",
+    "@tailwindcss/cli": "^4.3.2",
+    "@types/node": "22.20.1",
+    "@types/react": "^19.2.17",
+    "@types/react-dom": "^19.2.3",
+    "devvit": "^0.13.7",
+    "esbuild": "0.28.1",
+    "tailwindcss": "^4.3.2",
+    "typescript": "6.0.3"
+  },
+  "engines": {
+    "node": ">=22.6"
+  },
+  "dependencies": {
+    "lucide-react": "^1.24.0",
+    "motion": "^12.42.2",
+    "react": "^19.2.7",
+    "react-dom": "^19.2.7"
+  }
+}
