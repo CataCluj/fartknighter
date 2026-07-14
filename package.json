@@ -21,12 +21,12 @@
   },
   "devDependencies": {
     "@biomejs/biome": "2.5.2",
-    "@devvit/web": "0.13.7",
+    "@devvit/web": "0.13.8",
     "@tailwindcss/cli": "^4.3.2",
     "@types/node": "22.20.1",
     "@types/react": "^19.2.17",
     "@types/react-dom": "^19.2.3",
-    "devvit": "^0.13.7",
+    "devvit": "^0.13.8",
     "esbuild": "0.28.1",
     "tailwindcss": "^4.3.2",
     "typescript": "6.0.3"
