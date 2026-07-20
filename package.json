@@ -28,7 +28,7 @@
     "@types/react-dom": "^19.2.3",
     "devvit": "^0.13.7",
     "esbuild": "0.28.1",
-    "tailwindcss": "^4.3.2",
+    "tailwindcss": "^4.3.3",
     "typescript": "6.0.3"
   },
   "engines": {
